@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    Article {{article.pk}}
+{% endblock title %}
+
+{% block content %}
+    <div class="article-entry">
+        <h2>{{article.title}}</h2>
+        <p>{{article.author}} | {{article.created_at}}</p>
+        <p>{{article.body}}</p>
+        <p>
+            {% if request.user == article.author %}
+            <a href="{% url 'article_edit' article.pk %}" class="btn btn-primary ml-2">Edit</a>
+            <a href="{% url 'article_delete' article.pk %}" class="btn btn-danger ml-2">Delete</a>
+            {% endif %}
+        </p>
+    <hr>
+
+        <h4>Comments</h4>
+        {% for comment in article.comment_set.all %}
+            <p>{{comment.author}} &middot; {{comment}}</p>
+        {% endfor %}
+        
+    <hr>
+
+        <h4>Write a Comment</h4>
+        <form action="" method="post">
+            {% csrf_token %}
+            {{form|crispy}}
+            <input type="submit" value="Post" class="btn btn-success ml-2">
+        </form>
+        <br>
+        <p>Back to <a href="{% url 'article_list' %}">All Articles</a>.</p>
+
+    </div>
+{% endblock content %}

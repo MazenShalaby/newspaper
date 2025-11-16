@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Home
+{% endblock title %}
+
+
+{% block content %}
+    {% if user.is_authenticated %}
+        Hi {{user.username}}
+        <p><a class="btn btn-danger mt-2" href="{% url 'logout' %}">Log Out</a></p>
+        <p>User Information
+            <ul>
+                <li>First Name: {{user.first_name}}</li>
+                <li>Last Name: {{user.last_name}}</li>
+                <li>Email: {{user.email}}</li>
+                <li>Phone: {{user.phone}}</li>
+                <li>Age: {{user.age}}</li>
+                <li>
+                    Profile Picture:
+                    {% if user.profile_picture %}
+                        <img src="{{ user.profile_picture.url }}" width="100px" alt="Profile Picture">
+                    {% else %}
+                        No image uploaded
+                    {% endif %}
+                </li>
+            </ul>
+        </p>
+        
+    {% else %}
+        <p>You're not logged in</p>
+        <a class="btn btn-success mt-2" href="{% url 'login' %}">Log In</a>
+        <a class="btn btn-primary mt-2" href="{% url 'signup' %}">Sign Up</a>
+    {% endif %}
+{% endblock content %}

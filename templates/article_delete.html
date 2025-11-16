@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    Delete Article {{article.pk}}
+{% endblock title %}
+
+{% block content %}
+    <p>Are you sure you want to delete "{{article.title}}"?</p>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" value="Confirm" class="btn btn-danger ml-2">
+    </form>
+{% endblock content %}
